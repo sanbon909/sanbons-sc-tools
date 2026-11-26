@@ -1,8 +1,8 @@
 {
   "name": "sanbons-sc-tools",
   "productName": "Sanbon's SC Tools",
-  "version": "1.0.1",
-  "description": "Find where to sell Star Citizen cargo (data from uexcorp.space) and look up crafting blueprints (data from api.star-citizen.wiki)",
+  "version": "1.0.8",
+  "description": "Find where to sell Star Citizen cargo (data from uexcorp.space) and look up crafting blueprints (data from api.star-citizen.wiki), plus a mining rock table, where to mine each mineral, where to buy ships and items, and ship component and weapon stats",
   "main": "main.js",
   "scripts": {
     "start": "electron .",

@@ -109,12 +109,14 @@ function buildDb(commodities, prices, terminals, updated) {
 
 // The header status line and Refresh button belong to whichever tab is open.
 let activeTab = 'cargo';
-const tabStatus = { cargo: ['Loading data…', true], blueprints: ['', false] };
+const tabStatus = { cargo: ['Loading data…', true], blueprints: ['', false], buy: ['', false], mining: ['', false], wheremine: ['', false], items: ['', false] };
 function paintStatus() {
   const [text, busy] = tabStatus[activeTab];
-  els.status.textContent = text;
+  els.status.textContent = text; els.status.title = text;
   els.refresh.disabled = !!busy;
   els.refresh.classList.toggle('spin', !!busy);
+  // Mining has no data to download; Where to Buy and Where to Mine have their own Update buttons in the tab.
+  els.refresh.hidden = activeTab === 'mining' || activeTab === 'buy' || activeTab === 'wheremine' || activeTab === 'items';
 }
 function setTabStatus(tab, text, busy) {
   tabStatus[tab] = [text, !!busy];
@@ -132,7 +134,7 @@ function timeAgo(ts) {
 }
 
 function fmtTime(ts) {
-  return new Date(ts).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' });
+  return new Date(ts).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
 }
 
 async function load() {
@@ -295,7 +297,7 @@ function renderResult() {
     els.rows.append(tr);
   }
 
-  document.querySelectorAll('th').forEach((th) => {
+  document.querySelectorAll('#view-cargo th').forEach((th) => {
     th.classList.toggle('sorted', th.dataset.key === key);
     th.classList.toggle('desc', th.dataset.key === key && dir < 0);
   });
@@ -344,7 +346,7 @@ els.refresh.addEventListener('click', () => {
 });
 
 // ---------- tabs ----------
-const SUBTITLES = { blueprints: 'What does it take to craft this?' };
+const SUBTITLES = { blueprints: 'What does it take to craft this?', buy: 'Where can I buy this?', mining: 'Which rock is this?', wheremine: 'Where can I mine this?', items: 'Ship components and weapons' };
 function showTab(tab) {
   activeTab = tab;
   document.querySelectorAll('.tabs button').forEach((b) => {
@@ -355,9 +357,21 @@ function showTab(tab) {
   $('view-blueprints').hidden = tab !== 'blueprints';
   $('foot-cargo').hidden = tab !== 'cargo';
   $('foot-blueprints').hidden = tab !== 'blueprints';
+  $('view-buy').hidden = tab !== 'buy';
+  $('foot-buy').hidden = tab !== 'buy';
+  $('view-mining').hidden = tab !== 'mining';
+  $('foot-mining').hidden = tab !== 'mining';
+  $('view-wheremine').hidden = tab !== 'wheremine';
+  $('foot-wheremine').hidden = tab !== 'wheremine';
+  $('view-items').hidden = tab !== 'items';
+  $('foot-items').hidden = tab !== 'items';
   document.querySelector('.sub').textContent = SUBTITLES[tab] || `Where can I ${mode} this?`;
   paintStatus();
   if (tab === 'blueprints') window.bpOpened && window.bpOpened();
+  if (tab === 'mining') window.miningOpened && window.miningOpened();
+  if (tab === 'buy') window.buyOpened && window.buyOpened();
+  if (tab === 'wheremine') window.whereMineOpened && window.whereMineOpened();
+  if (tab === 'items') window.itemsOpened && window.itemsOpened();
 }
 document.querySelector('.tabs').addEventListener('click', (e) => {
   const b = e.target.closest('button[data-tab]');

@@ -21,6 +21,10 @@
   <nav class="tabs" role="tablist" aria-label="Sections">
     <button role="tab" data-tab="cargo" class="on" aria-selected="true">Cargo</button>
     <button role="tab" data-tab="blueprints" aria-selected="false">Blueprints</button>
+    <button role="tab" data-tab="buy" aria-selected="false">Where to Buy</button>
+    <button role="tab" data-tab="mining" aria-selected="false">Mining</button>
+    <button role="tab" data-tab="wheremine" aria-selected="false">Where to Mine</button>
+    <button role="tab" data-tab="items" aria-selected="false">Items</button>
   </nav>
   <div class="status">
     <span id="status-text" class="muted">Loading data…</span>
@@ -146,12 +150,223 @@
   </section>
 </main>
 
+<main id="view-buy" hidden>
+  <section class="search-wrap">
+    <div class="search">
+      <svg class="search-icon" viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M15.5 14h-.8l-.3-.3A6.5 6.5 0 109.5 16a6.5 6.5 0 004.2-1.6l.3.3v.8l5 5 1.5-1.5-5-5zm-6 0A4.5 4.5 0 1114 9.5 4.5 4.5 0 019.5 14z"/></svg>
+      <input id="wq" type="text" placeholder="Search a ship or item, e.g. Cutlass, P4-AR, Pembroke, FR-76" autocomplete="off" spellcheck="false" disabled>
+      <button id="wclear" class="clear" title="Clear" hidden>&times;</button>
+    </div>
+  </section>
+  <div class="w-bar">
+    <div id="w-cats" class="chips" aria-label="Category"></div>
+    <div class="w-update">
+      <span id="w-status" class="muted"></span>
+      <button id="w-update-btn" class="btn" title="Download the latest shop data from uexcorp.space">
+        <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M17.65 6.35A7.95 7.95 0 0012 4a8 8 0 108 8h-2a6 6 0 11-1.76-4.24L13 11h7V4l-2.35 2.35z"/></svg>
+        Update shop data
+      </button>
+    </div>
+  </div>
+
+  <section id="w-list">
+    <div class="result-head">
+      <div>
+        <h2 id="w-list-title">All items</h2>
+        <p id="w-count" class="muted"></p>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table class="w-table w-items">
+        <thead>
+          <tr>
+            <th data-wk="name">Item</th>
+            <th data-wk="cat">Category</th>
+            <th data-wk="n" class="num">Shops</th>
+            <th data-wk="low" class="num" title="Cheapest latest reported price">From</th>
+            <th data-wk="sys">Systems</th>
+          </tr>
+        </thead>
+        <tbody id="w-list-rows"></tbody>
+      </table>
+    </div>
+    <div class="w-more-wrap"><button id="w-more" class="btn" hidden>Show all</button></div>
+  </section>
+
+  <section id="w-detail" hidden>
+    <button id="w-back" class="linkish w-back">&larr; Back to the list</button>
+    <div class="result-head">
+      <div>
+        <h2 id="w-name"></h2>
+        <p id="w-meta" class="muted"></p>
+      </div>
+      <div id="w-systems" class="chips"></div>
+    </div>
+    <div class="table-wrap">
+      <table class="w-table w-shops">
+        <thead>
+          <tr>
+            <th data-wk="shop">Shop</th>
+            <th data-wk="location">Location</th>
+            <th data-wk="body">Planet / Moon</th>
+            <th data-wk="system">System</th>
+            <th data-wk="price" class="num" id="w-price-head">Price</th>
+            <th data-wk="reported" class="num">Last reported</th>
+          </tr>
+        </thead>
+        <tbody id="w-rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="w-empty" class="empty">
+    <p>Loading shop data from uexcorp.space…</p>
+  </section>
+</main>
+
+<main id="view-mining" hidden>
+  <section class="search-wrap">
+    <div class="search">
+      <svg class="search-icon" viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M15.5 14h-.8l-.3-.3A6.5 6.5 0 109.5 16a6.5 6.5 0 004.2-1.6l.3.3v.8l5 5 1.5-1.5-5-5zm-6 0A4.5 4.5 0 1114 9.5 4.5 4.5 0 019.5 14z"/></svg>
+      <input id="mq" type="text" placeholder="Search a rock or a number, e.g. Quantainium, Rare, 10755" autocomplete="off" spellcheck="false">
+      <button id="mclear" class="clear" title="Clear" hidden>&times;</button>
+    </div>
+  </section>
+  <div class="result-head">
+    <div>
+      <h2>Rocks</h2>
+      <p id="m-count" class="muted"></p>
+    </div>
+    <div id="m-rarity" class="chips" aria-label="Filter by rarity"></div>
+  </div>
+  <div class="table-wrap">
+    <table class="mine-table">
+      <thead>
+        <tr>
+          <th data-key="name">Rock</th>
+          <th data-key="rarity">Rarity</th>
+          <th data-key="1" class="num">1</th>
+          <th data-key="2" class="num">2</th>
+          <th data-key="3" class="num">3</th>
+          <th data-key="4" class="num">4</th>
+          <th data-key="5" class="num">5</th>
+          <th data-key="6" class="num">6</th>
+        </tr>
+      </thead>
+      <tbody id="m-rows"></tbody>
+    </table>
+  </div>
+</main>
+
+<main id="view-wheremine" hidden>
+  <section class="search-wrap">
+    <div class="search">
+      <svg class="search-icon" viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M15.5 14h-.8l-.3-.3A6.5 6.5 0 109.5 16a6.5 6.5 0 004.2-1.6l.3.3v.8l5 5 1.5-1.5-5-5zm-6 0A4.5 4.5 0 1114 9.5 4.5 4.5 0 019.5 14z"/></svg>
+      <input id="xq" type="text" placeholder="Search a mineral, e.g. Quantainium, Hadanite, Laranite" autocomplete="off" spellcheck="false" disabled>
+      <button id="xclear" class="clear" title="Clear" hidden>&times;</button>
+    </div>
+  </section>
+  <div class="w-bar">
+    <div id="x-methods" class="chips" aria-label="Mined by"></div>
+    <div class="w-update">
+      <span id="x-status" class="muted"></span>
+      <button id="x-update-btn" class="btn" title="Download the latest mining data from the Star Citizen Wiki">
+        <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M17.65 6.35A7.95 7.95 0 0012 4a8 8 0 108 8h-2a6 6 0 11-1.76-4.24L13 11h7V4l-2.35 2.35z"/></svg>
+        Update mining data
+      </button>
+    </div>
+  </div>
+
+  <section id="x-list">
+    <div class="result-head">
+      <div>
+        <div class="title-row">
+          <h2 id="x-list-title">Minerals</h2>
+          <div id="x-mode" class="seg" role="group" aria-label="Search by">
+            <button data-mode="mineral" class="on">By mineral</button>
+            <button data-mode="location">By location</button>
+          </div>
+        </div>
+        <p id="x-count" class="muted"></p>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table class="w-table x-table">
+        <thead><tr id="x-list-head"></tr></thead>
+        <tbody id="x-list-rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="x-detail" hidden>
+    <button id="x-back" class="linkish w-back">&larr; Back to the list</button>
+    <div class="result-head">
+      <div>
+        <h2 id="x-name"></h2>
+        <p id="x-meta" class="muted"></p>
+      </div>
+      <div id="x-systems" class="chips"></div>
+    </div>
+    <div class="table-wrap">
+      <table class="w-table x-table">
+        <thead><tr id="x-head"></tr></thead>
+        <tbody id="x-rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="x-empty" class="empty">
+    <p>Loading mining data from the Star Citizen Wiki…</p>
+  </section>
+</main>
+
+<main id="view-items" hidden>
+  <section class="search-wrap">
+    <div class="search">
+      <svg class="search-icon" viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M15.5 14h-.8l-.3-.3A6.5 6.5 0 109.5 16a6.5 6.5 0 004.2-1.6l.3.3v.8l5 5 1.5-1.5-5-5zm-6 0A4.5 4.5 0 1114 9.5 4.5 4.5 0 019.5 14z"/></svg>
+      <input id="iq" type="text" placeholder="Search name, maker or type, e.g. Attrition, Behring, cannon" autocomplete="off" spellcheck="false" disabled>
+      <button id="iclear" class="clear" title="Clear" hidden>&times;</button>
+    </div>
+  </section>
+  <div id="i-cats" class="seg i-cats" role="group" aria-label="Category"></div>
+  <div class="w-bar i-bar">
+    <div id="i-sizes" class="chips i-sizes" aria-label="Filter by size"></div>
+    <div class="w-update">
+      <span id="i-status" class="muted"></span>
+      <button id="i-update-btn" class="btn" title="Download the latest item data from the Star Citizen Wiki">
+        <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M17.65 6.35A7.95 7.95 0 0012 4a8 8 0 108 8h-2a6 6 0 11-1.76-4.24L13 11h7V4l-2.35 2.35z"/></svg>
+        Update item data
+      </button>
+    </div>
+  </div>
+  <section id="i-list" hidden>
+    <p id="i-count" class="muted i-count"></p>
+    <div id="i-wrap" class="table-wrap i-wrap">
+      <table class="i-table">
+        <thead><tr id="i-head"></tr></thead>
+        <tbody id="i-rows"></tbody>
+      </table>
+    </div>
+  </section>
+  <section id="i-empty" class="empty">
+    <p>Loading item data from the Star Citizen Wiki…</p>
+  </section>
+</main>
+
 <footer class="foot muted">
   <span id="foot-cargo">Data from <a href="https://uexcorp.space" target="_blank">uexcorp.space</a>, reported by the community. Prices, demand and stock reflect the latest reports and can change in game.</span>
+  <span id="foot-buy" hidden>Shop data from <a href="https://uexcorp.space" target="_blank">uexcorp.space</a>, reported by the community. Prices are the latest reports and can change in game. Commodities are on the Cargo tab.</span>
+  <span id="foot-mining" hidden>Click a column to sort. Click a rarity to show only that rarity, click more to add them.</span>
+  <span id="foot-wheremine" hidden>Mining data from the <a href="https://api.star-citizen.wiki" target="_blank">Star Citizen Wiki API</a> (api.star-citizen.wiki), read from the game files. Chance is the share of rocks spawning there that carry the mineral. Unofficial fan data, used non-commercially.</span>
+  <span id="foot-items" hidden>Item data from the <a href="https://api.star-citizen.wiki" target="_blank">Star Citizen Wiki API</a> (api.star-citizen.wiki), read from the game files. Click a column to sort, click again to flip it. Unofficial fan data, used non-commercially.</span>
   <span id="foot-blueprints" hidden>Blueprint data from the <a href="https://api.star-citizen.wiki" target="_blank">Star Citizen Wiki API</a> (api.star-citizen.wiki). Unofficial fan data, used non-commercially.</span>
 </footer>
 
 <script src="app.js"></script>
 <script src="blueprints.js"></script>
+<script src="buy.js"></script>
+<script src="mining.js"></script>
+<script src="wheremine.js"></script>
+<script src="items.js"></script>
 </body>
 </html>

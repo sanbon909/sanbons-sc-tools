@@ -27,7 +27,7 @@
 
   const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
   const norm = (s) => String(s || '').toLowerCase().normalize('NFKD').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ');
-  const fmtTime = (ts) => new Date(ts).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' });
+  const fmtTime = (ts) => new Date(ts).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
   const status = (text, busy) => window.cargo.status('blueprints', text, busy);
 
   function fmtDuration(sec) {
@@ -193,10 +193,14 @@
       info = new Map();
       for (const m of res.data || []) {
         const key = norm(m.title);
-        if (!info.has(key)) info.set(key, { factions: new Set(), systems: new Set() });
+        if (!info.has(key)) info.set(key, { factions: new Set(), systems: new Set(), reps: new Map(), noRep: false });
         const e = info.get(key);
         const f = (m.faction && m.faction.name) || m.mission_giver;
         if (f) e.factions.add(f);
+        // Reputation rank the player needs with this faction before the mission is offered.
+        const st = m.min_standing || (m.min_standing_name ? { name: m.min_standing_name } : null);
+        if (st && st.name) e.reps.set(st.name, st.min_reputation ?? null);
+        else e.noRep = true;
         for (const sys of [].concat(m.star_systems || [])) {
           const n = typeof sys === 'string' ? sys : sys && (sys.name || sys.star_system);
           if (n) e.systems.add(n);
@@ -207,6 +211,15 @@
     }
     missionInfo.set(x.uuid, info);
     if (current && current.uuid === x.uuid) { missions = info; render(); }
+  }
+
+  function repText(info) {
+    const fmt = ([name, min]) => (min ? `${name} (${Number(min).toLocaleString()} rep)` : name);
+    const ranks = [...info.reps.entries()].sort((a, c) => (a[1] ?? 0) - (c[1] ?? 0));
+    if (!ranks.length) return 'None';
+    if (ranks.length === 1 && !info.noRep) return fmt(ranks[0]);
+    const low = info.noRep ? 'None' : fmt(ranks[0]);
+    return `${low} to ${fmt(ranks[ranks.length - 1])}, depending on variant`;
   }
 
   function missionItem(m) {
@@ -220,6 +233,7 @@
     if (info && info.factions.size) facts.push(['Faction', [...info.factions].join(', ')]);
     if (m.reward_scope) facts.push(['Type', m.reward_scope]);
     if (info && info.systems.size) facts.push(['System', [...info.systems].join(', ')]);
+    if (info) facts.push(['Rep needed', repText(info)]);
     if (facts.length) {
       const d = document.createElement('div'); d.className = 'm-facts';
       for (const [k, v] of facts) {

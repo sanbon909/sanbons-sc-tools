@@ -20,7 +20,7 @@ body {
   margin: 0;
   display: flex;
   flex-direction: column;
-  background: radial-gradient(1200px 600px at 10% -10%, #14213d 0%, transparent 60%), var(--bg);
+  background: var(--bg);
   color: var(--text);
   font: 14px/1.45 "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, sans-serif;
 }
@@ -158,7 +158,7 @@ td.price small { display: block; font-weight: 400; font-size: 11px; color: var(-
 /* ---------- tabs ---------- */
 .tabs { display: inline-flex; padding: 3px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; margin-right: auto; margin-left: 24px; }
 .tabs button {
-  font: inherit; font-size: 14px; font-weight: 600; padding: 7px 18px; border: 0; border-radius: 7px;
+  font: inherit; font-size: 14px; font-weight: 600; padding: 7px 15px; border: 0; border-radius: 7px;
   background: none; color: var(--muted); cursor: pointer;
 }
 .tabs button:hover { color: var(--text); }
@@ -260,4 +260,101 @@ input[type=range]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 6px rg
   .tune-eff { grid-column: 1 / 3; }
   .stat { grid-template-columns: 1fr 120px; }
   .stat-bar { display: none; }
+}
+
+/* ---------- Mining tab ---------- */
+.btn[hidden] { display: none; }
+#mq {
+  width: 100%; padding: 16px 44px 16px 48px; font: inherit; font-size: 17px;
+  background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 12px; outline: none;
+}
+#mq:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(76, 194, 255, .18); }
+.r-common { --rc: #4f9dff; } .r-uncommon { --rc: #34c463; } .r-rare { --rc: #d68cf5; }
+.r-epic { --rc: #f0821e; } .r-legendary { --rc: #d4a72c; }
+.mine-table tbody tr { color: var(--rc); }
+.mine-table td { padding: 8px 16px; font-variant-numeric: tabular-nums; }
+.mine-table td.num { font-weight: 300; opacity: .9; }
+.mine-table td.num.b { font-weight: 700; opacity: 1; }
+.mine-table td.m-name { font-weight: 700; font-size: 15px; }
+.mine-table td.m-rar { font-weight: 400; }
+.mine-table td.hit { background: color-mix(in srgb, var(--rc) 22%, transparent); border-radius: 4px; }
+.mine-table mark { background: color-mix(in srgb, var(--rc) 30%, transparent); color: inherit; border-radius: 3px; }
+.mine-table tbody tr td:first-child { box-shadow: inset 3px 0 0 var(--rc); }
+#m-rarity .chip.on { color: #06101f; background: var(--rc); border-color: var(--rc); }
+#m-rarity .chip:not(.on) { color: var(--rc); }
+#m-count { margin: 2px 0 0; }
+@media (max-width: 1000px) { .mine-table th:nth-child(2), .mine-table td:nth-child(2) { display: table-cell; } }
+@media (max-width: 760px) { .mine-table th, .mine-table td { padding: 8px 8px; } .mine-table td.m-rar { font-size: 12px; } }
+
+/* ---------- Where to Buy tab ---------- */
+#wq, #xq, #iq {
+  width: 100%; padding: 16px 44px 16px 48px; font: inherit; font-size: 17px;
+  background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 12px; outline: none;
+  transition: border-color .15s, box-shadow .15s;
+}
+#wq:focus, #xq:focus, #iq:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(76, 194, 255, .18); }
+#wq:disabled, #xq:disabled, #iq:disabled { opacity: .6; }
+#w-count, #w-meta { margin: 2px 0 0; }
+.w-table td small { display: block; font-size: 12px; color: var(--muted); font-weight: 400; }
+.w-table td small.good { color: var(--vhigh); }
+.w-table td small.muted { display: inline; }
+.w-table tr.clickable { cursor: pointer; }
+.w-table tr.clickable:hover td.loc { color: var(--accent); }
+.w-table mark { background: none; color: var(--accent); font-weight: 700; }
+.w-group { font-weight: 500; }
+.w-table td { padding: 9px 16px; }
+.w-more-wrap { text-align: center; margin-top: 14px; }
+.w-back { margin-bottom: 12px; font-size: 13px; }
+#w-detail .chips { margin-left: auto; }
+@media (max-width: 1000px) { .w-table th:nth-child(2), .w-table td:nth-child(2) { display: table-cell; } }
+@media (max-width: 860px) { .w-items th:nth-child(5), .w-items td:nth-child(5) { display: none; } }
+.w-bar { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px 20px; flex-wrap: wrap; margin: -8px 0 22px; }
+.w-bar .chips .chip span { opacity: .7; font-size: 12px; margin-left: 2px; }
+.w-update { display: flex; align-items: center; gap: 10px; font-size: 13px; margin-left: auto; white-space: nowrap; }
+
+/* Where to Mine tab */
+.x-rar { color: var(--rc); font-weight: 600; font-size: 13px; }
+h2 .x-rar { font-size: 14px; margin-left: 8px; vertical-align: middle; }
+.x-rock { display: inline-block; margin: 2px 10px 2px 0; white-space: nowrap; }
+.x-rock .muted { font-size: 12px; }
+.x-table td small[title] { cursor: help; }
+
+/* Items tab */
+#view-items { max-width: none; }
+.i-cats { margin: -8px 0 14px; }
+.i-bar { margin: 0 0 10px; align-items: center; }
+.i-sizes { align-items: center; min-height: 34px; }
+.i-szl { font-size: 13px; margin-right: 4px; }
+.i-count { margin: 0 0 10px; }
+#i-cats button .n { opacity: .6; font-size: 12px; margin-left: 5px; }
+.i-wrap { overflow: auto; max-height: calc(100vh - 360px); min-height: 300px; }
+.i-table { width: max-content; min-width: 100%; }
+.i-table th, .i-table td { padding: 8px 12px; white-space: nowrap; }
+.i-table thead th { position: sticky; top: 0; z-index: 2; }
+.i-table th:first-child, .i-table td:first-child { position: sticky; left: 0; z-index: 1; background: var(--panel); box-shadow: inset -1px 0 0 var(--line); }
+.i-table thead th:first-child { z-index: 3; background: var(--panel-2); }
+.i-table td:first-child { font-weight: 600; min-width: 230px; }
+.i-table tbody tr:hover td { background: #161d2c; }
+.i-table td.blank { color: var(--line); }
+.i-table td.i-none { position: static; text-align: center; color: var(--muted); padding: 40px; box-shadow: none; }
+.i-sz { display: inline-block; min-width: 26px; text-align: center; padding: 1px 6px; font-size: 12px; border-radius: 5px; background: var(--panel-2); border: 1px solid var(--line); color: var(--muted); }
+.i-gr { font-weight: 700; } .i-gA { color: var(--vhigh); } .i-gB { color: var(--high); } .i-gC { color: var(--med); } .i-gD { color: var(--low); }
+.i-table mark { background: rgba(76, 194, 255, .25); color: inherit; border-radius: 3px; }
+
+/* Keep the header and tab toolbars still: status text never pushes the tabs or wraps the buttons. */
+.top .brand { flex: 0 0 232px; min-width: 0; }
+.top .brand > div { min-width: 0; }
+.top .sub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tabs { flex: 0 0 auto; white-space: nowrap; }
+.top .status { flex: 1 1 0; min-width: 0; justify-content: flex-end; }
+.top .status .btn { flex: 0 0 auto; }
+#status-text { min-width: 0; font-size: 12px; line-height: 1.35; text-align: right; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.w-update { min-width: 0; }
+.w-update > span { display: inline-block; max-width: 300px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: right; }
+.w-update .btn { flex: 0 0 auto; }
+/* Narrower windows: tabs get their own row and the Update area its own line, so nothing jumps between tabs. */
+@media (max-width: 1100px) {
+  .top { flex-wrap: wrap; row-gap: 12px; }
+  .top .tabs { order: 3; flex: 0 0 100%; margin: 0; overflow-x: auto; }
+  .w-update { flex: 0 0 100%; justify-content: flex-end; }
 }
